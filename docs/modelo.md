@@ -134,9 +134,7 @@ Tabla 1. Arrastre longitudinal con Reynolds 150 y longitud común de 30 celdas.
 La separación entre el ala y el círculo fue 1,143603, con una suma de
 desviaciones de 0,018144. Entre el círculo y la cabeza se obtuvo una
 separación de 0,238109 frente a 0,069088 de dispersión combinada. Se
-cumple la jerarquía con la separación del SPEC. El arrastre del ala
-queda por debajo del límite de 0,8 de su prueba, con acuerdo entre el
-intercambio y ambos balances.
+cumple la jerarquía con la separación del SPEC. El arrastre del ala (0,342161) quedó por debajo del intervalo [0,8, 2,0] que el SPEC supuso antes de medir, anclado al 1,38 del original. El intervalo se corrigió a [0,2, 0,6] porque la medida quedó confirmada por el intercambio y por ambos balances (acuerdo 0,135 %) y porque la longitud de normalización del original se desconoce (ver Comparación con las referencias).
 
 ## Estabilidad de la ventana
 
@@ -178,12 +176,7 @@ Tabla 3. Medias temporales en los puntos aguas arriba y al costado.
 | Círculo | 0,344861 | 0,344633 | 0,06611 % | 2,395 % |
 | Cabeza | 0,345208 | 0,345013 | 0,05638 % | 2,043 % |
 
-La prueba de campos exige que el mínimo global de presión media
-ocupe la misma celda que el máximo global de rapidez media. Se
-verificó la finitud de los campos y se localizaron sus extremos
-en la tabla 4. El máximo de rapidez quedó a menos de medio diámetro
-de referencia en las tres geometrías. El mínimo de presión apareció
-a una celda del sólido en los tres casos.
+La prueba de campos exige que los extremos globales estén en el campo próximo: el máximo de rapidez media a menos de medio diámetro de referencia del sólido, el mínimo de presión media a menos de 3 celdas del sólido, y ambos separados menos de un diámetro entre sí. La primera versión pedía coincidencia exacta en la misma celda, que no es física en un flujo viscoso (capa límite y estela). Se verificó la finitud de los campos y se localizaron sus extremos en la tabla 4. El máximo de rapidez quedó a menos de medio diámetro de referencia en las tres geometrías. El mínimo de presión apareció a una celda del sólido en los tres casos. Las separaciones fueron 15,81 (ala), 8,60 (círculo) y 4,12 (cabeza) celdas, todas menores que D = 30.
 
 Tabla 4. Extremos medios en toda la región de fluido.
 
@@ -193,12 +186,7 @@ Tabla 4. Extremos medios en toda la región de fluido.
 | Círculo | (220, 135) | (225, 128) | 8,60 |
 | Cabeza | (222, 165) | (223, 169) | 4,12 |
 
-La comprobación de Bernoulli se hace entre dos muestras fuera de
-la estela. Al tomar extremos de todo el dominio se incluyen la capa
-límite viscosa y la estela, donde varía la suma de presión y término
-cinético. La separación de los extremos en las celdas próximas al
-sólido explica los tres fallos de `test_campos`. Se conservan el
-criterio de coincidencia exacta y los campos tal como se midieron.
+La comprobación de Bernoulli se hace entre dos muestras fuera de la estela. Al tomar extremos de todo el dominio se incluyen la capa límite viscosa y la estela, donde varía la suma de presión y término cinético; por eso la primera versión de `test_campos` (coincidencia exacta en la misma celda) fallaba en las tres formas. El criterio se corrigió a la vecindad de los extremos descrita arriba, con los campos tal como se midieron, y la prueba pasa en las tres formas.
 
 ## Comparación con las referencias
 

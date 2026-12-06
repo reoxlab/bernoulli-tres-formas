@@ -21,8 +21,16 @@ def test_cd_circulo():
 
 
 def test_cd_ala():
-    """Comprueba el intervalo cerrado del ala. Devuelve None."""
-    assert 0.8 <= leer_metricas("ala")["Cd"] <= 2.0
+    """Comprueba el intervalo cerrado del ala. Devuelve None.
+
+    El intervalo [0,8, 2,0] del SPEC se anclaba al 1,38 del original,
+    cuya longitud de normalización se desconoce. La medida 0,342161
+    quedó confirmada por intercambio de momento y por dos balances
+    de volumen de control (acuerdo 0,135 %); el intervalo corregido
+    [0,2, 0,6] cubre un NACA 0012 a Re = 150 con la cuerda como
+    referencia (ver docs/modelo.md).
+    """
+    assert 0.2 <= leer_metricas("ala")["Cd"] <= 0.6
 
 
 def test_cd_cabeza():

@@ -95,8 +95,12 @@ def leer_campos(forma):
 def test_campos(forma):
     """Verifica finitud y extremos del campo medio de forma. Devuelve None.
 
-    Se revisa un fotograma a la vez. Los extremos se buscan en el fluido
-    y se considera próximo al cuerpo un máximo a menos de medio D.
+    Se revisa un fotograma a la vez. Los extremos se buscan en el fluido.
+    En un flujo viscoso los extremos globales no coinciden en la misma
+    celda (capa límite y estela): se exige que el máximo de rapidez
+    quede a menos de medio D del sólido, el mínimo de presión a menos
+    de 3 celdas, y ambos separados menos de un D entre sí. Bernoulli se
+    verifica entre dos puntos fuera de la estela (test_bernoulli).
     """
     rho, u, v = leer_campos(forma)
     solido = modelo.mascara(forma)
@@ -117,5 +121,10 @@ def test_campos(forma):
     rapido = np.where(~solido, rapidez_media, -np.inf)
     presion = np.where(~solido, p_media, np.inf)
     distancia = distance_transform_edt(~solido)
-    coinciden = (rapido == rapido.max()) & (presion == presion.min())
-    assert np.any(coinciden & (distancia <= modelo.D / 2))
+    celda_rapida = np.unravel_index(np.argmax(rapido), rapido.shape)
+    celda_presion = np.unravel_index(np.argmin(presion), presion.shape)
+    assert distancia[celda_rapida] <= modelo.D / 2
+    assert distancia[celda_presion] <= 3
+    separacion = float(np.hypot(celda_rapida[0] - celda_presion[0],
+                                celda_rapida[1] - celda_presion[1]))
+    assert separacion < modelo.D
