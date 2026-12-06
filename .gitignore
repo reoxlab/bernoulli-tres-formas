@@ -1,0 +1,6 @@
+__pycache__/
+.pytest_cache/
+data/
+graphify-out/
+video/*.part.mp4
+codex-fase*.log
