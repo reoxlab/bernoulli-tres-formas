@@ -208,7 +208,7 @@ En la revisión local `d66f3f4` de `cilindro-reynolds` se documentan y
 se guardan las corridas de AeroJAX. El valor de OpenFOAM queda
 pendiente de comprobación contra sus datos de origen.
 
-En el reel de @quantalgebra se leen los intervalos 1,38–1,49 para
+Se leen los intervalos 1,38–1,49 para
 el perfil, 1,80–1,89 para el círculo y 2,01–2,20 para la cabeza. Se
 reproduce el orden entre formas, mientras que los intervalos propios
 quedan por debajo de los observados en pantalla. Para comparar los
