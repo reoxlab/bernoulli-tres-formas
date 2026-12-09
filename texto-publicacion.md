@@ -18,8 +18,7 @@ de volumen varió menos de 0,067 % entre los dos puntos en las tres
 corridas. El porcentaje se calculó respecto a la suma del punto
 aguas arriba.
 
-Simulado con AeroJAX. Inspirado en el vídeo de @quantalgebra
-«A small simulation of the Bernoulli equation».
+Simulado con AeroJAX.
 
 Música propia CC0 1.0 (sintetizada en Python, ambiente armónico suave).
 
