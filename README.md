@@ -49,29 +49,27 @@ de medida se documentan en [docs/modelo.md](docs/modelo.md).
 Se contrasta el arrastre con el balance integral mediante
 `/home/rixuko/aerojax-venv/bin/python -m src.balance`.
 
-## Vídeo
+## Vídeo v1.1.0
 
-El render comprueba la carga antes de iniciar FFmpeg. Se selecciona
-la pista mediante su ruta local y se dibuja la onda del símbolo v6.
+El render sigue el esqueleto maestro (45,0 s exactos, 1080 × 1920,
+30 fps, H.264 + AAC) reutilizando los campos de `data/` sin re-correr
+el CFD. Incluye cabecera fija con logo v2 (`assets/logo-v2.png`),
+pastilla «Simulado con AeroJAX» bajo la cabecera, gancho en movimiento
+desde el fotograma 0, geometrías ampliadas (ala NACA 0012 legible a la
+misma escala D = 30 celdas), fragmento real de `src/corrida.py`,
+contraste de estelas, veredicto con cifras medidas y tarjeta final vino
+`#80001E` en los últimos 3 s.
 
 ```bash
-MPLCONFIGDIR=/tmp/bernoulli-mpl /home/rixuko/aerojax-venv/bin/python -m src.render \
-  --musica /home/rixuko/cilindro-reynolds/assets/heroic-age.mp3
+/home/rixuko/venvs/reoxlab-render/bin/python -m src.render
 ```
 
-Música «Heroic Age», de Kevin MacLeod (Incompetech), usada bajo la
-atribución CC BY 3.0 de la copia de `cilindro-reynolds`. Se aplicó
-un ajuste de volumen y un fundido de salida. La ficha actual de la
-pista y la versión de la licencia quedan pendientes de revisión de
-Francisco. [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+La pista de audio se sintetiza en el propio render mediante
+`soundtrack()` (variante ambiente armónico suave en WAV mono 48 kHz,
+licencia CC0 1.0, sin atribución externa).
 
-El MP4 dura 45,000 s y se verificó a 1080 × 1920 y 30 fotogramas/s.
-En los fotogramas de 5 y 15 s se observan los mapas de presión y el
-Cd en vivo en los tres paneles. A 30 s se observa la rapidez. El
-veredicto aparece a 38 s y la tarjeta de suscripción a 44 s.
+Para ejecutar la suite completa de pruebas en SAL-9000:
 
-MD5 de `video/bernoulli-tres-formas-9x16.mp4`
-`cb3db9e4202a1f7ad242a3d0cca529b4`.
-
-Resultado de pytest con las tres corridas y el MP4 disponibles.
-Se aprobaron 14 pruebas y fallaron 4, sin omisiones.
+```bash
+/home/rixuko/venvs/reoxlab-render/bin/pytest -q -rs
+```

@@ -1,4 +1,4 @@
-"""Condiciones de ejecución en Magi."""
+"""Condiciones de ejecución de cómputo y render."""
 
 import os
 import socket
@@ -6,20 +6,25 @@ import subprocess
 import time
 
 
-def comprobar_carga():
-    """Comprueba carga de 1 min menor de 4 durante un minuto en Magi.
+def comprobar_carga(requerir_magi=True, muestras=3):
+    """Comprueba que la carga media de 1 minuto sea menor que 4.
 
-    Devuelve None si las tres lecturas cumplen la condición y termina con
-    un mensaje al detectar otro host o una lectura fuera del límite.
+    Parámetros:
+        requerir_magi: si es True, exige ejecutar en el host Magi (corridas CFD).
+        muestras: número de lecturas espaciadas 30 s (1 para verificación rápida).
+
+    Devuelve:
+        None si todas las lecturas cumplen el límite; termina el proceso con
+        mensaje si falla el host o la carga supera el umbral.
     """
-    if socket.gethostname().split(".")[0].lower() != "magi":
+    if requerir_magi and socket.gethostname().split(".")[0].lower() != "magi":
         raise SystemExit("La corrida debe ejecutarse en Magi.")
-    for muestra in range(3):
+    for muestra in range(muestras):
         if muestra:
             time.sleep(30)
         subprocess.run(["uptime"], check=True)
         if os.getloadavg()[0] >= 4:
-            raise SystemExit("Carga de 1 min ≥ 4. Se aplaza la corrida.")
+            raise SystemExit("Carga de 1 min ≥ 4. Se aplaza la ejecución.")
 
 
 if __name__ == "__main__":

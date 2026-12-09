@@ -3,4 +3,8 @@ __pycache__/
 data/
 graphify-out/
 video/*.part.mp4
+entrega/*.part.mp4
 codex-fase*.log
+agy-*.log
+launch-nohup.out
+rerender-*-launch.sh

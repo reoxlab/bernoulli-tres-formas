@@ -1,7 +1,5 @@
 # Bernoulli: tres formas, tres arrastres
 
-*Borrador para revisión de Francisco.*
-
 Se hace pasar el mismo flujo alrededor de un círculo, un ala NACA 0012
 y una cabeza de perfil. En los tres casos, el número de Reynolds es 150.
 Se usa como longitud de referencia el diámetro del círculo, la cuerda
@@ -23,8 +21,6 @@ aguas arriba.
 Simulado con AeroJAX. Inspirado en el vídeo de @quantalgebra
 «A small simulation of the Bernoulli equation».
 
-Música «Heroic Age» de Kevin MacLeod (Incompetech), CC BY 3.0. Se
-aplicó un ajuste de volumen y un fundido de salida.
-[Licencia CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+Música propia CC0 1.0 (sintetizada en Python, ambiente armónico suave).
 
-Reox Lab · @reoxlab
+Reox Lab · @reoxlab · #cfd
