@@ -14,10 +14,10 @@ del SPEC. La diferencia máxima entre los dos puntos de Bernoulli fue
 
 ## Pruebas
 
-Desde la raíz del repositorio en Magi se ejecuta:
+Desde la raíz del repositorio en local se ejecuta:
 
 ```bash
-MPLCONFIGDIR=/tmp/bernoulli-mpl /home/rixuko/aerojax-venv/bin/pytest -q -rs
+MPLCONFIGDIR=/tmp/bernoulli-mpl python3 -m pytest -q -rs
 ```
 
 Las pruebas de arrastre y de campos de corrida se omiten si faltan sus
@@ -32,13 +32,13 @@ de momento y las coordenadas de los extremos se documentan en
 ## Corridas de fase 2
 
 Se comprueba primero la carga con `python3 src/preflight.py`.
-En Magi se usa el entorno de AeroJAX y el código de referencia local de
-`/home/rixuko/cilindro-reynolds`. El programa verifica antes de cada
+En el equipo local se usa el entorno de AeroJAX y el código de referencia local de
+`assets/`. El programa verifica antes de cada
 corrida que la carga de un minuto se mantenga por debajo de 4 durante un
 minuto.
 
 ```bash
-MPLCONFIGDIR=/tmp/bernoulli-mpl /home/rixuko/aerojax-venv/bin/python -m src.corrida
+MPLCONFIGDIR=/tmp/bernoulli-mpl python3 -m src.corrida
 ```
 
 Se guardan las métricas en `data/<forma>.json` y los campos en
@@ -47,11 +47,11 @@ seguido de `circulo`, `ala` o `cabeza`. La rejilla y los criterios
 de medida se documentan en [docs/modelo.md](docs/modelo.md).
 
 Se contrasta el arrastre con el balance integral mediante
-`/home/rixuko/aerojax-venv/bin/python -m src.balance`.
+`python3 -m src.balance`.
 
 ## Vídeo v1.1.0
 
-El render sigue el esqueleto maestro (45,0 s exactos, 1080 × 1920,
+El render sigue el formato de la serie (45,0 s exactos, 1080 × 1920,
 30 fps, H.264 + AAC) reutilizando los campos de `data/` sin re-correr
 el CFD. Incluye cabecera fija con logo v2 (`assets/logo-v2.png`),
 pastilla «Simulado con AeroJAX» bajo la cabecera, gancho en movimiento
@@ -61,15 +61,15 @@ contraste de estelas, veredicto con cifras medidas y tarjeta final vino
 `#80001E` en los últimos 3 s.
 
 ```bash
-/home/rixuko/venvs/reoxlab-render/bin/python -m src.render
+python3 -m src.render
 ```
 
 La pista de audio se sintetiza en el propio render mediante
 `soundtrack()` (variante ambiente armónico suave en WAV mono 48 kHz,
 licencia CC0 1.0, sin atribución externa).
 
-Para ejecutar la suite completa de pruebas en SAL-9000:
+Para ejecutar la suite completa de pruebas en el servidor:
 
 ```bash
-/home/rixuko/venvs/reoxlab-render/bin/pytest -q -rs
+python3 -m pytest -q -rs
 ```
